@@ -2,8 +2,7 @@
 
 Landing page didática com vídeo (Canva), formulário (Google Forms), PDF e LGPD.
 
-## Link público do projeto
-https://seu-usuario.github.io/projeto-/
+## [Link público do projeto](https://ferreirasb7.github.io/projeto-campanha/)
 
 ## Estrutura
 - index.html
