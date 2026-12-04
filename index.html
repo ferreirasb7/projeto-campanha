@@ -1,23 +1,18 @@
 <!DOCTYPE html>
-<!-- ✅ SOLUÇÃO WCAG 3.1.1: Idioma principal declarado para pronúncia correta em leitores de tela -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ✅ SOLUÇÃO SEO/WCAG 2.4.2: Título único, claro e descritivo (<= 60 caracteres) -->
   <title>Yellow Jacket: Vídeo, Pesquisa e Guia PDF</title>
   <meta name="description" content="Assista ao vídeo sobre a yellow jacket, responda à pesquisa rápida e baixe o guia completo em PDF.">
-  <!-- Atualize com a URL pública do seu GitHub Pages -->
   <link rel="canonical" href="https://github.com/ferreirasb7/projeto-campanha">
   <style>
-    /* ✅ SOLUÇÃO WCAG 1.4.3: Variáveis com contraste >= 4.5:1 no claro e no Modo Escuro */
     :root {
       --azul: #005fcc; --azul-esc: #004494; --azul-claro: #f0f7ff;
       --bg: #f8fafc; --card: #ffffff; --txt: #1e293b; --suave: #475569; --borda: #cbd5e1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { font-size: 16px; scroll-behavior: smooth; }
-    /* ✅ SOLUÇÃO WCAG 2.3.3: Respeita preferência de movimento reduzido */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       * { transition: none !important; }
@@ -26,23 +21,19 @@
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       background: var(--bg); color: var(--txt); line-height: 1.6; padding: 16px;
     }
-    /* ✅ SOLUÇÃO WCAG 2.4.7: Contorno de foco nítido em toda navegação por teclado */
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
       outline: 3px solid #f59e0b; outline-offset: 2px;
     }
-    /* ✅ SOLUÇÃO WCAG 1.3.1: Classe para leitores de tela */
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
-    /* ✅ SOLUÇÃO WCAG 2.4.1: Skip Link para pular menus repetitivos */
     .skip-link {
       position: absolute; top: -60px; left: 12px; background: var(--azul); color: #fff;
       padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; z-index: 9999;
     }
     .skip-link:focus { top: 12px; }
 
-    /* Barra de Acessibilidade (WCAG 1.4.4 / 1.4.3 / Libras) */
     .a11y-bar {
       max-width: 780px; margin: 0 auto 12px; display: flex; gap: 6px; flex-wrap: wrap;
       justify-content: flex-end; align-items: center;
@@ -53,7 +44,6 @@
     }
     .a11y-bar button:hover, .a11y-bar button[aria-pressed="true"] { background: var(--azul); color: #fff; }
 
-    /* ✅ SOLUÇÃO WCAG 1.4.10: Container fluido (sem largura fixa em px) */
     .container {
       max-width: 780px; margin: 0 auto; background: var(--card); padding: 24px;
       border-radius: 10px; border: 1px solid var(--borda);
@@ -67,7 +57,6 @@
     .sub { color: var(--suave); margin-bottom: 14px; }
     .img-div { width: 100%; max-width: 340px; display: block; margin: 12px auto; }
 
-    /* ✅ SOLUÇÃO: Vídeo 16:9 responsivo + bloco de transcrição acessível */
     .video-wrap {
       position: relative; width: 100%; height: 0; padding-top: 56.25%;
       border-radius: 8px; overflow: hidden; background: #0f172a; margin: 12px 0;
@@ -84,7 +73,6 @@
     }
     .box-apoio.show { display: block; }
 
-    /* Pesquisa (Google Forms) responsiva */
     .form-box { background: var(--azul-claro); padding: 18px; border-radius: 8px; border-left: 4px solid var(--azul); margin: 18px 0; }
     .form-iframe-wrapper {
       position: relative; width: 100%; aspect-ratio: 640 / 468;
@@ -106,7 +94,6 @@
     footer { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--borda); text-align: center; font-size: 0.85rem; color: var(--suave); }
     footer a { color: var(--azul-esc); font-weight: 700; }
 
-    /* Banner LGPD com escolha real (Rejeitar e Aceitar) */
     .cookie-dlg {
       position: fixed; bottom: 14px; left: 14px; right: 14px; max-width: 520px; margin: 0 auto;
       background: var(--card); color: var(--txt); border: 2px solid var(--azul);
@@ -117,17 +104,14 @@
     .cookie-btns button { flex: 1; padding: 9px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; }
     .btn-rej { background: #e2e8f0; color: #0f172a; }
 
-    /* Modo Escuro de Alto Contraste */
     body.dark { --bg: #121212; --card: #1e1e1e; --txt: #e8eaed; --suave: #b8c0cc; --borda: #3c4043; --azul: #4dabf5; --azul-esc: #74c0fc; --azul-claro: #242b38; }
     body.dark .btn-pri, body.dark .a11y-bar button[aria-pressed="true"] { color: #121212; }
   </style>
 </head>
 <body>
-  <!-- ✅ SOLUÇÃO WCAG 2.4.1: Skip link funcional -->
   <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
   <div id="anuncio" class="sr-only" aria-live="polite"></div>
 
-  <!-- ✅ SOLUÇÃO: Barra de acessibilidade (Tamanho de Fonte, Modo Escuro e Libras) -->
   <aside class="a11y-bar" aria-label="Ferramentas de acessibilidade">
     <button type="button" onclick="mudarFonte(-2)" aria-label="Diminuir fonte">A-</button>
     <button type="button" onclick="resetFonte()" aria-label="Fonte padrão">Padrão</button>
@@ -137,7 +121,6 @@
   </aside>
 
   <div class="container">
-    <!-- ✅ SOLUÇÃO WCAG 1.3.1: Landmarks semânticos (<header>, <nav>, <main>, <footer>) -->
     <header>
       <strong>🧥 Yellow Jacket</strong>
       <nav aria-label="Navegação principal">
@@ -150,23 +133,18 @@
     </header>
 
     <main id="conteudo-principal" tabindex="-1">
-      <!-- ✅ SOLUÇÃO WCAG 1.3.1: Único <h1> da página e linguagem clara (WCAG 3.1) -->
       <h1>Yellow Jacket: Campanha de engajamento</h1>
       <p class="sub">Assista ao vídeo sobre a yellow jacket, responda à pesquisa rápida e baixe o guia completo em PDF.</p>
 
-      <!-- ✅ SOLUÇÃO WCAG 1.1.1: Imagem decorativa usa alt="" (vazio) para não gerar ruído -->
       <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%2018'%3E%3Cline%20x1%3D'10'%20y1%3D'9'%20x2%3D'175'%20y2%3D'9'%20stroke%3D'%230284c7'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3Ccircle%20cx%3D'200'%20cy%3D'9'%20r%3D'5'%20fill%3D'%230f766e'%2F%3E%3Cline%20x1%3D'225'%20y1%3D'9'%20x2%3D'390'%20y2%3D'9'%20stroke%3D'%230284c7'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3C%2Fsvg%3E" alt="" class="img-div">
 
       <section id="sec-video" aria-labelledby="t-vid">
         <h2 id="t-vid">Vídeo da campanha</h2>
 
-        <!-- ✅ SOLUÇÃO WCAG 4.1.2 / 1.4.10: Iframe responsivo com title descritivo -->
         <div class="video-wrap">
           <iframe loading="lazy" src="https://www.canva.com/design/DAHcmh5lkUc/ClLQb4glwK280CtAaHHLJA/watch?embed" title="Vídeo: Yellow Jacket" allowfullscreen allow="fullscreen"></iframe>
         </div>
 
-        <!-- ✅ SOLUÇÃO WCAG 1.2.1 / 1.2.3: Audiodescrição e Transcrição acessíveis -->
-        <!-- PREENCHER: escreva abaixo a audiodescrição e a transcrição reais do vídeo Yellow Jacket -->
         <div class="media-tools">
           <button type="button" class="btn-sec" aria-expanded="false" aria-controls="boxAudio" onclick="toggleApoio('boxAudio', this)">🔊 Audiodescrição</button>
           <button type="button" class="btn-sec" aria-expanded="false" aria-controls="boxTrans" onclick="toggleApoio('boxTrans', this)">📄 Transcrição do Vídeo</button>
@@ -175,7 +153,6 @@
         <div id="boxTrans" class="box-apoio"><strong>Transcrição:</strong> [cole aqui o texto falado no vídeo Yellow Jacket]</div>
       </section>
 
-      <!-- ✅ SOLUÇÃO WCAG 4.1.2: Pesquisa (Google Forms) com título descritivo e alternativa em nova aba -->
       <section id="sec-form" class="form-box" aria-labelledby="t-form">
         <h2 id="t-form" style="margin-top:0;">Gostou do vídeo?</h2>
         <div class="form-iframe-wrapper">
@@ -191,7 +168,6 @@
         </p>
       </section>
 
-      <!-- ✅ SOLUÇÃO WCAG 2.4.4: Link descritivo com aviso de nova aba para leitor de tela -->
       <section id="sec-guia" aria-label="Material em PDF">
         <a href="pdf/guia-campanhayellowjack.pdf" class="btn-pri" target="_blank" rel="noopener">
           <span aria-hidden="true">📄</span> Abrir Guia da Campanha (PDF)
@@ -209,7 +185,6 @@
     </footer>
   </div>
 
-  <!-- ✅ SOLUÇÃO LGPD/WCAG: Diálogo acessível com Rejeitar e Aceitar funcionais -->
   <div id="cookieIdeal" class="cookie-dlg hidden" role="dialog" aria-labelledby="cTit" aria-describedby="cDesc">
     <p id="cTit"><strong>Respeitamos sua privacidade.</strong></p>
     <p id="cDesc" style="font-size:0.86rem;margin-top:4px;">Utilizamos cookies apenas para melhorar sua experiência. Nenhum dado sensível é coletado.</p>
